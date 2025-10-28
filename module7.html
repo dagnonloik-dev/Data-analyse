@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analyse statistique et corrélation - Module 7</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+    body {
+        font-family: 'Roboto', sans-serif;
+        background: #f0f4f8;
+        margin: 0;
+        padding: 20px;
+        color: #333;
+    }
+    header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+    header h1 {
+        color: #1e3a8a;
+        font-size: 2rem;
+        margin-bottom: 5px;
+    }
+    header .subtitle {
+        font-size: 1.1rem;
+        color: #555;
+    }
+    .section {
+        background: #fff;
+        margin-bottom: 25px;
+        padding: 20px 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .section:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    h2 {
+        color: #1e3a8a;
+        margin-bottom: 15px;
+    }
+    h3 {
+        color: #111;
+        margin-top: 15px;
+        margin-bottom: 10px;
+    }
+    ul {
+        margin-left: 20px;
+        margin-bottom: 10px;
+    }
+    pre {
+        background: #1e293b;
+        color: #f8fafc;
+        padding: 15px;
+        border-radius: 10px;
+        overflow-x: auto;
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+    footer {
+        text-align: center;
+        margin-top: 40px;
+        font-style: italic;
+        color: #555;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Analyse statistique et corrélation des données</h1>
+    <p class="subtitle">Fiche de cours — Module 7</p>
+</header>
+
+<main>
+
+<section class="section">
+<h2>🎯 Objectifs du module</h2>
+<ul>
+<li>Calculer les principales mesures statistiques (moyenne, médiane, variance, écart-type, etc.)</li>
+<li>Interpréter la dispersion et la tendance centrale</li>
+<li>Identifier et interpréter les corrélations entre variables</li>
+<li>Visualiser et expliquer les relations statistiques</li>
+</ul>
+</section>
+
+<section class="section">
+<h2>🧠 1. Introduction à la statistique descriptive</h2>
+<pre><code>import pandas as pd
+
+data = {
+    "Âge": [20, 22, 25, 30, 32, 35, 40],
+    "Salaire": [1500, 1800, 2300, 3000, 3200, 4000, 4500]
+}
+df = pd.DataFrame(data)
+df</code></pre>
+</section>
+
+<section class="section">
+<h2>📊 2. Mesures de tendance centrale</h2>
+<pre><code># Moyenne
+moyenne = df["Salaire"].mean()
+
+# Médiane
+mediane = df["Salaire"].median()
+
+# Mode
+mode = df["Salaire"].mode()
+</code></pre>
+<p>Interprétation : moyenne = valeur typique, médiane = centre, mode = valeur la plus fréquente.</p>
+</section>
+
+<section class="section">
+<h2>📉 3. Mesures de dispersion</h2>
+<pre><code># Variance
+variance = df["Salaire"].var()
+
+# Écart-type
+ecart_type = df["Salaire"].std()
+
+# Minimum et maximum
+df["Salaire"].min(), df["Salaire"].max()
+
+# Étendue
+etendue = df["Salaire"].max() - df["Salaire"].min()
+</code></pre>
+<p>Ces mesures montrent la dispersion autour de la moyenne.</p>
+</section>
+
+<section class="section">
+<h2>🧮 4. Statistiques rapides avec Pandas</h2>
+<pre><code>df.describe()</code></pre>
+<p>Affiche automatiquement moyenne, écart-type, min, max et quartiles.</p>
+</section>
+
+<section class="section">
+<h2>🔗 5. Corrélation entre variables</h2>
+<p>La corrélation mesure le lien linéaire entre deux variables (-1 à +1).</p>
+<pre><code>corr = df.corr()
+print(corr)</code></pre>
+<p>Plus la valeur est proche de 1 ou -1, plus la relation est forte.</p>
+</section>
+
+<section class="section">
+<h2>🎨 6. Visualisation de la corrélation</h2>
+<pre><code>import seaborn as sns
+import matplotlib.pyplot as plt
+
+# Heatmap
+sns.heatmap(df.corr(), annot=True, cmap="coolwarm")
+plt.title("Matrice de corrélation")
+plt.show()
+
+# Scatter plot
+sns.scatterplot(x="Âge", y="Salaire", data=df)
+plt.title("Corrélation entre l'âge et le salaire")
+plt.show()</code></pre>
+<p>Si les points montent de gauche à droite, la corrélation est positive.</p>
+</section>
+
+<section class="section">
+<h2>🧩 7. Covariance (optionnel)</h2>
+<p>La covariance indique si deux variables varient ensemble, mais sans normalisation.</p>
+<pre><code>df.cov()</code></pre>
+<p>Différence : covariance = mesure brute, corrélation = normalisée entre -1 et 1.</p>
+</section>
+
+<section class="section">
+<h2>🧮 8. Interprétation des résultats</h2>
+<pre><code>Variable X   Variable Y   Corrélation   Interprétation
+Âge          Salaire      0.98          Plus une personne est âgée, plus son salaire est élevé
+Âge          Taille       0.10          Faible relation
+Poids        Taille       0.87          Corrélation positive forte</code></pre>
+</section>
+
+<section class="section">
+<h2>🧭 Résumé du module</h2>
+<pre><code>Concept       Fonction          Objectif
+Moyenne       mean()           Valeur centrale
+Médiane       median()         Centre des données
+Variance      var()            Dispersion
+Écart-type    std()            Écart à la moyenne
+Corrélation   corr()           Relation entre variables
+Heatmap       sns.heatmap()    Visualiser les liens</code></pre>
+</section>
+
+<section class="section">
+<h2>🧩 Exercices du module 7</h2>
+<ul>
+<li>Exercice 1 : Statistiques descriptives
+    <ul>
+        <li>Crée un DataFrame avec “Âge”, “Salaire”, “Expérience”.</li>
+        <li>Calcule moyenne, médiane et variance du salaire.</li>
+        <li>Interprète les résultats.</li>
+    </ul>
+</li>
+<li>Exercice 2 : Corrélation
+    <ul>
+        <li>Calcule la corrélation entre “Âge” et “Salaire”.</li>
+        <li>Visualise avec scatter plot.</li>
+        <li>Explique le résultat.</li>
+    </ul>
+</li>
+<li>Exercice 3 : Analyse complète
+    <ul>
+        <li>Utilise un dataset (ex : tips de Seaborn).</li>
+        <li>Calcule la matrice de corrélation et affiche-la en heatmap.</li>
+        <li>Identifie les variables les plus liées entre elles.</li>
+    </ul>
+</li>
+</ul>
+</section>
+
+<footer>
+<p>📌 Référence Module 7 — Analyse statistique et corrélation</p>
+</footer>
+
+</main>
+</body>
+</html>

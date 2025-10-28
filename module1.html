@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Introduction à Python - Module 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+    body {
+        font-family: 'Roboto', sans-serif;
+        background: #f0f4f8;
+        margin: 0;
+        padding: 20px;
+        color: #333;
+    }
+    header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+    header h1 {
+        color: #1e3a8a;
+        font-size: 2rem;
+        margin-bottom: 5px;
+    }
+    header .subtitle {
+        font-size: 1.1rem;
+        color: #555;
+    }
+    .section {
+        background: #fff;
+        margin-bottom: 25px;
+        padding: 20px 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .section:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    h2 {
+        color: #1e3a8a;
+        margin-bottom: 15px;
+    }
+    h3 {
+        color: #111;
+        margin-top: 15px;
+        margin-bottom: 10px;
+    }
+    ul {
+        margin-left: 20px;
+        margin-bottom: 10px;
+    }
+    pre {
+        background: #1e293b;
+        color: #f8fafc;
+        padding: 15px;
+        border-radius: 10px;
+        overflow-x: auto;
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+    footer {
+        text-align: center;
+        margin-top: 40px;
+        font-style: italic;
+        color: #555;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Introduction à Python pour l’Analyse de Données</h1>
+    <p class="subtitle">Fiche de cours — Module 1</p>
+</header>
+
+<main>
+
+<section class="section">
+<h2>🎯 Objectif du module</h2>
+<p>À la fin de ce module, tu seras capable de :</p>
+<ul>
+<li>Comprendre les bases du langage Python.</li>
+<li>Écrire et exécuter ton premier programme.</li>
+<li>Manipuler des variables, types de données et structures de contrôle.</li>
+<li>Utiliser des fonctions pour organiser ton code.</li>
+<li>Créer et parcourir des listes, tuples et dictionnaires.</li>
+</ul>
+</section>
+
+<section class="section">
+<h2>🧠 Partie 1 — Introduction à Python</h2>
+<p><strong>Qu’est-ce que Python ?</strong> Python est un langage de programmation simple, puissant et lisible.
+Il est utilisé en :</p>
+<ul>
+<li>Développement web</li>
+<li>Analyse de données</li>
+<li>Intelligence artificielle</li>
+<li>Automatisation</li>
+</ul>
+<p>💡 Avantage : sa syntaxe est proche du langage humain.</p>
+<pre><code>print("Bonjour le monde !")</code></pre>
+<p>➡️ Affiche simplement : Bonjour le monde !</p>
+
+<h3>🔹 Installation de Python</h3>
+<p>Pour travailler efficacement, tu peux utiliser :</p>
+<ul>
+<li>Anaconda → recommandé pour l’analyse de données (il installe Python + Jupyter Notebook + les bibliothèques utiles).</li>
+<li>VS Code → excellent éditeur pour écrire et exécuter ton code.</li>
+<li>Jupyter Notebook → idéal pour les cours et les analyses interactives.</li>
+</ul>
+<p>Une fois installé, ouvre ton terminal et tape : <code>python --version</code></p>
+<p>💬 Si tu vois une version (ex : Python 3.12.2), tout est prêt !</p>
+
+<h3>🔹 Premier programme</h3>
+<pre><code>print("Bienvenue dans le monde de Python !")</code></pre>
+<p>Puis exécute-le : <code>python premier.py</code></p>
+<p>📤 Résultat : Bienvenue dans le monde de Python !</p>
+</section>
+
+<section class="section">
+<h2>🧠 Partie 2 — Les Types de Données</h2>
+<pre><code>
+Type       Exemple     Description
+int        10         Entier
+float      3.14       Nombre à virgule
+str        "Hello"    Chaîne de caractères
+bool       True/False Booléen
+
+a = 5          # int
+b = 3.5        # float
+c = "Python"   # str
+d = True       # bool
+
+print(type(a))
+
+x = "5"
+y = int(x)
+print(y + 2)  # Résultat : 7
+</code></pre>
+</section>
+
+<section class="section">
+<h2>🧠 Partie 3 — Les Variables et Opérateurs</h2>
+<pre><code>nom = "Loïk"
+age = 26
+print("Je m'appelle", nom, "et j'ai", age, "ans.")
+
+a = 10
+b = 5
+print(a > b and b < 8)  # True
+</code></pre>
+</section>
+
+<section class="section">
+<h2>🧠 Partie 4 — Structures de Contrôle</h2>
+<h3>🔸 Conditions</h3>
+<pre><code>note = 16
+
+if note >= 10:
+    print("Admis")
+else:
+    print("Échoué")
+
+if note >= 18:
+    print("Excellent")
+elif note >= 14:
+    print("Bien")
+elif note >= 10:
+    print("Passable")
+else:
+    print("Échec")
+</code></pre>
+
+<h3>🔸 Boucles</h3>
+<p>Boucle for :</p>
+<pre><code>for i in range(5):
+    print("Tour", i)</code></pre>
+
+<p>Boucle while :</p>
+<pre><code>x = 0
+while x < 3:
+    print("x vaut", x)
+    x += 1
+</code></pre>
+</section>
+
+<section class="section">
+<h2>🧠 Partie 5 — Fonctions</h2>
+<pre><code>def bonjour(nom):
+    print("Bonjour", nom)
+
+bonjour("Loïk")
+
+def addition(a, b):
+    return a + b
+
+resultat = addition(5, 3)
+print(resultat)
+</code></pre>
+</section>
+
+<section class="section">
+<h2>🧠 Partie 6 — Structures de Données</h2>
+<h3>🔸 Les Listes</h3>
+<pre><code>notes = [12, 15, 9, 18]
+print(notes[0])       # Premier élément
+notes.append(20)      # Ajoute un élément
+print(len(notes))     # Taille de la liste
+
+for note in notes:
+    print(note)
+</code></pre>
+
+<h3>🔸 Les Tuples</h3>
+<pre><code>coord = (10, 20)</code></pre>
+
+<h3>🔸 Les Dictionnaires</h3>
+<pre><code>etudiant = {
+    "nom": "Loïk",
+    "âge": 26,
+    "note": 17
+}
+print(etudiant["nom"])
+</code></pre>
+</section>
+
+<section class="section">
+<h2>💡 Partie 7 — Compréhension de Liste</h2>
+<pre><code>carres = [x**2 for x in range(6)]
+print(carres)  # [0, 1, 4, 9, 16, 25]</code></pre>
+</section>
+
+<section class="section">
+<h2>🧩 Exercices du Module 1</h2>
+<ul>
+<li>Exercice 1 — Bonjour utilisateur : demande le nom et l’âge, affiche Bonjour [nom], tu as [âge] ans ! Bonus : affiche combien d’années il lui reste avant 100 ans.</li>
+<li>Exercice 2 — Moyenne des notes : crée une fonction moyenne(liste_notes) qui calcule et retourne la moyenne, puis affiche le résultat.</li>
+<li>Exercice 3 — Pairs et Impairs : demande une liste de nombres, compte combien sont pairs et impairs, affiche les résultats.</li>
+</ul>
+</section>
+
+<section class="section">
+<h2>🏁 Résumé du Module</h2>
+<pre><code>Concept        Description                 Exemple
+print()        Afficher du texte          print("Hello")
+Variables      Stocker des valeurs       x = 10
+Types          int, float, str, bool     type(x)
+Condition      Tester une logique         if age >= 18:
+Boucle         Répéter des instructions  for i in range(5):
+Fonction       Réutiliser du code        def somme(a,b): return a+b
+Liste          Collection modifiable     [1,2,3]
+Dictionnaire   Paires clé/valeur         {"nom":"Loïk"}
+</code></pre>
+<p>💬 Conseil final : Ne cherche pas à tout mémoriser. L’objectif est de comprendre la logique. En pratiquant un peu chaque jour, Python deviendra aussi naturel que parler.</p>
+</section>
+
+</main>
+
+<footer>
+<p>📌 Référence Module 1 — Introduction à Python</p>
+</footer>
+
+</body>
+</html>

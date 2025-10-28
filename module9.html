@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modélisation statistique et ML - Module 9</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+    body {
+        font-family: 'Roboto', sans-serif;
+        background: #f0f4f8;
+        margin: 0;
+        padding: 20px;
+        color: #333;
+    }
+    header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+    header h1 {
+        color: #1e3a8a;
+        font-size: 2rem;
+        margin-bottom: 5px;
+    }
+    header .subtitle {
+        font-size: 1.1rem;
+        color: #555;
+    }
+    .section {
+        background: #fff;
+        margin-bottom: 25px;
+        padding: 20px 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .section:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    h2 {
+        color: #1e3a8a;
+        margin-bottom: 15px;
+    }
+    h3 {
+        color: #111;
+        margin-top: 15px;
+        margin-bottom: 10px;
+    }
+    ul {
+        margin-left: 20px;
+        margin-bottom: 10px;
+    }
+    pre {
+        background: #1e293b;
+        color: #f8fafc;
+        padding: 15px;
+        border-radius: 10px;
+        overflow-x: auto;
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+    footer {
+        text-align: center;
+        margin-top: 40px;
+        font-style: italic;
+        color: #555;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Modélisation statistique et introduction au Machine Learning</h1>
+    <p class="subtitle">Fiche de cours — Module 9</p>
+</header>
+
+<main>
+
+<section class="section">
+<h2>🎯 Objectifs du module</h2>
+<ul>
+<li>Comprendre la différence entre analyse descriptive et prédictive</li>
+<li>Créer un modèle de régression linéaire simple</li>
+<li>Évaluer les performances d’un modèle</li>
+<li>Comprendre notions de features, target, train/test</li>
+<li>Appliquer un modèle pour faire des prédictions</li>
+</ul>
+</section>
+
+<section class="section">
+<h2>🧠 1. Introduction à la modélisation</h2>
+<ul>
+<li>Prévoir des valeurs futures</li>
+<li>Comprendre l’impact d’une variable sur une autre</li>
+<li>Automatiser la prise de décision basée sur les données</li>
+</ul>
+<h3>Types de modèles :</h3>
+<ul>
+<li>Régression : variable continue (ex : salaire)</li>
+<li>Classification : variable catégorielle (ex : Oui/Non)</li>
+</ul>
+</section>
+
+<section class="section">
+<h2>🧮 2. Régression linéaire simple</h2>
+<pre><code>import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+
+# Dataset
+data = {"Age": [22, 25, 30, 35, 40], "Salaire": [1800, 2300, 3000, 3700, 4500]}
+df = pd.DataFrame(data)
+
+# Features et target
+X = df[["Age"]]
+y = df["Salaire"]
+
+# Split train/test
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# Créer le modèle
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+# Prédiction
+y_pred = model.predict(X_test)
+print(y_pred)</code></pre>
+
+<h3>Interprétation :</h3>
+<pre><code>print("Pente :", model.coef_)
+print("Intercept :", model.intercept_)</code></pre>
+</section>
+
+<section class="section">
+<h2>📊 3. Évaluation du modèle</h2>
+<pre><code># R²
+r2 = model.score(X_test, y_test)
+print("R² :", r2)
+
+# MAE
+from sklearn.metrics import mean_absolute_error
+mae = mean_absolute_error(y_test, y_pred)
+
+# MSE et RMSE
+from sklearn.metrics import mean_squared_error
+mse = mean_squared_error(y_test, y_pred)
+rmse = mean_squared_error(y_test, y_pred, squared=False)</code></pre>
+</section>
+
+<section class="section">
+<h2>📈 4. Visualiser les prédictions</h2>
+<pre><code>import matplotlib.pyplot as plt
+
+plt.scatter(X, y, color="blue", label="Données réelles")
+plt.plot(X_test, y_pred, color="red", label="Prédiction")
+plt.xlabel("Âge")
+plt.ylabel("Salaire")
+plt.title("Régression linéaire simple")
+plt.legend()
+plt.show()</code></pre>
+</section>
+
+<section class="section">
+<h2>🔹 5. Régression linéaire multiple</h2>
+<p>Inclure plusieurs variables explicatives :</p>
+<pre><code>X = df[["Age", "Experience", "Diplome"]]
+y = df["Salaire"]
+
+model = LinearRegression()
+model.fit(X_train, y_train)
+y_pred = model.predict(X_test)</code></pre>
+<p>Principe similaire à la régression simple mais avec plusieurs features.</p>
+</section>
+
+<section class="section">
+<h2>🧭 6. Introduction à la classification (optionnel)</h2>
+<p>Exemple : prédire si un client achète ou non (Oui/Non)</p>
+<ul>
+<li>Modèles : Logistic Regression, Decision Tree, Random Forest</li>
+<li>Notions de train/test, features et target identiques à la régression</li>
+</ul>
+</section>
+
+<section class="section">
+<h2>🧩 Résumé du module</h2>
+<pre><code>Concept                  Objectif
+Régression linéaire       Prédire une variable continue
+Features / Target         X → variables explicatives, Y → variable à prédire
+Train / Test              Évaluer performance sur données inconnues
+Coefficient               Impact d’une variable sur la cible
+R², MAE, MSE, RMSE       Mesurer qualité des prédictions
+Régression multiple       Inclure plusieurs variables explicatives</code></pre>
+</section>
+
+<section class="section">
+<h2>🧩 Exercices du module 9</h2>
+<ul>
+<li>Exercice 1 : Régression simple
+    <ul>
+        <li>Créer DataFrame avec Âge et Salaire</li>
+        <li>Séparer train/test (80/20)</li>
+        <li>Entraîner un modèle et faire prédictions</li>
+        <li>Afficher pente et intercept</li>
+    </ul>
+</li>
+<li>Exercice 2 : Évaluation
+    <ul>
+        <li>Calculer R², MAE, MSE et RMSE</li>
+        <li>Interpréter la précision du modèle</li>
+    </ul>
+</li>
+<li>Exercice 3 : Visualisation
+    <ul>
+        <li>Tracer scatter plot des données réelles</li>
+        <li>Superposer la ligne de prédiction</li>
+        <li>Analyser visuellement la qualité du modèle</li>
+    </ul>
+</li>
+</ul>
+</section>
+
+<footer>
+<p>📌 Référence Module 9 — Modélisation statistique et introduction au Machine Learning</p>
+</footer>
+
+</main>
+</body>
+</html>

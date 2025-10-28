@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visualisation des Données - Module 6</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+    body {
+        font-family: 'Roboto', sans-serif;
+        background: #f0f4f8;
+        margin: 0;
+        padding: 20px;
+        color: #333;
+    }
+    header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+    header h1 {
+        color: #1e3a8a;
+        font-size: 2rem;
+        margin-bottom: 5px;
+    }
+    header .subtitle {
+        font-size: 1.1rem;
+        color: #555;
+    }
+    .section {
+        background: #fff;
+        margin-bottom: 25px;
+        padding: 20px 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .section:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    h2 {
+        color: #1e3a8a;
+        margin-bottom: 15px;
+    }
+    h3 {
+        color: #111;
+        margin-top: 15px;
+        margin-bottom: 10px;
+    }
+    ul {
+        margin-left: 20px;
+        margin-bottom: 10px;
+    }
+    pre {
+        background: #1e293b;
+        color: #f8fafc;
+        padding: 15px;
+        border-radius: 10px;
+        overflow-x: auto;
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+    footer {
+        text-align: center;
+        margin-top: 40px;
+        font-style: italic;
+        color: #555;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Visualisation des Données avec Matplotlib et Seaborn</h1>
+    <p class="subtitle">Fiche de cours — Module 6</p>
+</header>
+
+<main>
+
+<section class="section">
+<h2>🎯 Objectifs du module</h2>
+<ul>
+<li>Créer différents types de graphiques avec Matplotlib et Seaborn</li>
+<li>Personnaliser titres, axes, légendes et couleurs</li>
+<li>Visualiser les relations entre variables</li>
+<li>Interpréter visuellement tendances, corrélations et distributions</li>
+</ul>
+</section>
+
+<section class="section">
+<h2>🧠 1. Pourquoi visualiser les données ?</h2>
+<ul>
+<li>Identifier des valeurs aberrantes (outliers)</li>
+<li>Détecter des corrélations</li>
+<li>Comprendre la distribution d’une variable</li>
+<li>Communiquer des résultats clairement</li>
+</ul>
+</section>
+
+<section class="section">
+<h2>📦 2. Installation et importation</h2>
+<pre><code>pip install matplotlib seaborn
+
+import matplotlib.pyplot as plt
+import seaborn as sns
+import pandas as pd
+</code></pre>
+</section>
+
+<section class="section">
+<h2>📊 3. Découverte de Matplotlib</h2>
+<pre><code># Exemple simple
+x = [1, 2, 3, 4, 5]
+y = [2, 4, 6, 8, 10]
+
+plt.plot(x, y)
+plt.title("Graphique linéaire simple")
+plt.xlabel("X")
+plt.ylabel("Y")
+plt.show()
+</code></pre>
+<p>Résultat : une ligne droite (y = 2x)</p>
+</section>
+
+<section class="section">
+<h2>🧩 4. Types de graphiques Matplotlib</h2>
+<ul>
+<li>Graphique linéaire : <code>plt.plot(df["Année"], df["Ventes"])</code></li>
+<li>Diagramme en barres : <code>plt.bar(df["Produit"], df["Chiffre_Affaires"])</code></li>
+<li>Histogramme : <code>plt.hist(df["Âge"], bins=10, color="skyblue", edgecolor="black")</code></li>
+<li>Diagramme circulaire : <code>plt.pie(df["Part_de_Marché"], labels=df["Entreprise"], autopct="%1.1f%%")</code></li>
+<li>Nuage de points : <code>plt.scatter(df["Poids"], df["Taille"])</code></li>
+</ul>
+</section>
+
+<section class="section">
+<h2>🧩 5. Personnalisation des graphiques</h2>
+<pre><code># Titres, axes et grilles
+plt.title("Répartition des âges")
+plt.xlabel("Âge")
+plt.ylabel("Nombre de personnes")
+plt.grid(True)
+
+# Couleurs et styles
+plt.style.use("ggplot")
+plt.plot(x, y, color="red", linestyle="--", marker="o")
+
+# Légendes
+plt.legend(["Série 1", "Série 2"])
+</code></pre>
+</section>
+
+<section class="section">
+<h2>🌈 6. Introduction à Seaborn</h2>
+<pre><code>import seaborn as sns
+
+# Histogramme
+sns.set(style="whitegrid")
+sns.histplot(df["Âge"], bins=10, kde=True)
+
+# Boxplot
+sns.boxplot(x="Genre", y="Salaire", data=df)
+
+# Violin plot
+sns.violinplot(x="Genre", y="Salaire", data=df)
+
+# Scatter plot
+sns.scatterplot(x="Poids", y="Taille", data=df, hue="Sexe")
+</code></pre>
+</section>
+
+<section class="section">
+<h2>🧩 7. Visualiser les corrélations</h2>
+<pre><code>corr = df.corr()
+sns.heatmap(corr, annot=True, cmap="coolwarm")
+</code></pre>
+<p>Montre comment les variables sont liées (valeurs proches de 1 = forte corrélation positive)</p>
+</section>
+
+<section class="section">
+<h2>🧮 8. Combiner plusieurs graphiques</h2>
+<pre><code>fig, ax = plt.subplots(1, 2, figsize=(10, 5))
+
+sns.histplot(df["Âge"], ax=ax[0], color="skyblue")
+sns.boxplot(y=df["Âge"], ax=ax[1], color="lightgreen")
+
+plt.show()
+</code></pre>
+</section>
+
+<section class="section">
+<h2>🧭 Résumé du module</h2>
+<pre><code>Type de graphique      Bibliothèque     Objectif principal
+Line plot             Matplotlib       Évolution dans le temps
+Bar plot              Matplotlib       Comparaison entre catégories
+Histogramme           Seaborn/Matplotlib Répartition d’une variable
+Scatter plot          Seaborn          Corrélation entre deux variables
+Boxplot               Seaborn          Distribution et valeurs extrêmes
+Heatmap               Seaborn          Corrélations entre variables
+</code></pre>
+</section>
+
+<section class="section">
+<h2>🧩 Exercices du module 6</h2>
+<ul>
+<li>Exercice 1 : Visualisation simple
+    <ul>
+        <li>Crée un graphique en barres pour comparer le chiffre d’affaires de 5 produits.</li>
+        <li>Ajoute un titre, un label d’axe et une couleur personnalisée.</li>
+        <li>Affiche le graphique.</li>
+    </ul>
+</li>
+<li>Exercice 2 : Analyse d’une distribution
+    <ul>
+        <li>Télécharge un dataset avec une colonne numérique (ex : “Âge”).</li>
+        <li>Crée un histogramme et un boxplot avec Seaborn.</li>
+        <li>Interprète les résultats (tendance, valeurs extrêmes).</li>
+    </ul>
+</li>
+<li>Exercice 3 : Corrélations
+    <ul>
+        <li>Utilise un dataset avec plusieurs variables numériques (taille, poids, âge, revenu).</li>
+        <li>Calcule la matrice de corrélation et affiche-la avec une heatmap.</li>
+        <li>Quelle paire de variables semble la plus corrélée ?</li>
+    </ul>
+</li>
+</ul>
+</section>
+
+<footer>
+<p>📌 Référence Module 6 — Visualisation des Données</p>
+</footer>
+
+</main>
+</body>
+</html>

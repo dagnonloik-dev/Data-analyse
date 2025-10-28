@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accueil - Formation Analyse de Données</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+    body {
+        font-family: 'Roboto', sans-serif;
+        line-height: 1.6;
+        background: #f0f4f8;
+        color: #333;
+    }
+    header {
+        background: linear-gradient(to right, #1e3a8a, #2563eb);
+        color: #fff;
+        padding: 40px 20px;
+        text-align: center;
+    }
+    header h1 {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+    }
+    header p {
+        font-size: 1.1rem;
+    }
+    nav {
+        background: #fff;
+        padding: 15px 20px;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    nav a {
+        text-decoration: none;
+        color: #1e3a8a;
+        font-weight: 500;
+        padding: 8px 15px;
+        border-radius: 8px;
+        transition: background 0.3s, color 0.3s;
+    }
+    nav a:hover {
+        background: #1e3a8a;
+        color: #fff;
+    }
+    .intro, .scenarios, .examples {
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 0 20px;
+        text-align: center;
+    }
+    .intro h2, .scenarios h2, .examples h2 {
+        color: #1e3a8a;
+        margin-bottom: 20px;
+        font-size: 2rem;
+    }
+    .intro p, .scenarios p, .examples p {
+        font-size: 1.1rem;
+        margin-bottom: 15px;
+    }
+    .scenarios .scenario, .examples .example {
+        background: #fff;
+        padding: 20px;
+        margin: 15px 0;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        text-align: left;
+    }
+    .scenarios .scenario h3, .examples .example h3 {
+        color: #2563eb;
+        margin-bottom: 10px;
+    }
+    .modules {
+        max-width: 1200px;
+        margin: 40px auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        padding: 0 20px;
+    }
+    .module-card {
+        background: #fff;
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        transition: transform 0.3s, box-shadow 0.3s;
+        text-align: center;
+    }
+    .module-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    .module-card h3 {
+        color: #2563eb;
+        margin-bottom: 10px;
+    }
+    .module-card p {
+        font-size: 0.95rem;
+        color: #555;
+    }
+    .module-card a {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    /* Bouton WhatsApp flottant */
+    .whatsapp-float {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        background-color: #25d366;
+        color: white;
+        border-radius: 50%;
+        width: 60px;
+        height: 60px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        transition: transform 0.3s ease;
+        z-index: 1000;
+    }
+    .whatsapp-float:hover {
+        transform: scale(1.1);
+    }
+    .whatsapp-float img {
+        width: 35px;
+        height: 35px;
+    }
+
+    footer {
+        background: #1e3a8a;
+        color: #fff;
+        text-align: center;
+        padding: 20px;
+        margin-top: 40px;
+    }
+
+    @media (max-width: 600px) {
+        header h1 {
+            font-size: 2rem;
+        }
+        .intro h2, .scenarios h2, .examples h2 {
+            font-size: 1.5rem;
+        }
+        nav {
+            flex-direction: column;
+        }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Bienvenue dans la formation Analyse de Données</h1>
+    <p>Apprenez à collecter, nettoyer, analyser et visualiser les données pour prendre des décisions éclairées.</p>
+</header>
+
+<nav>
+    <a href="#modules">Modules</a>
+    <a href="#objectif">Objectif du cours</a>
+    <a href="#scenarios">Scénarios</a>
+    <a href="#examples">Exemples</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<section class="intro" id="objectif">
+    <h2>Qu'est-ce que l'analyse de données ?</h2>
+    <p>L’analyse de données est le processus qui consiste à examiner, transformer et modéliser des données afin de découvrir des informations utiles, de soutenir la prise de décision et de résoudre des problèmes complexes.</p>
+    <p>Dans ce cours, vous apprendrez à maîtriser Python, Pandas, Matplotlib, Seaborn, et des techniques de Machine Learning pour analyser des données réelles et créer vos propres projets analytiques.</p>
+</section>
+
+<section class="scenarios" id="scenarios">
+    <h2>Scénarios où l'analyse de données est primordiale</h2>
+    <div class="scenario">
+        <h3>1. E-commerce : Prévision des ventes</h3>
+        <p>Une boutique en ligne utilise les données historiques de ventes, des tendances de navigation et des promotions pour prévoir les ventes futures et gérer les stocks efficacement.</p>
+    </div>
+    <div class="scenario">
+        <h3>2. Santé : Analyse des patients</h3>
+        <p>Les hôpitaux analysent les données des patients, des traitements et des résultats pour identifier les facteurs de risque, améliorer les soins et prévenir les maladies.</p>
+    </div>
+    <div class="scenario">
+        <h3>3. Finance : Gestion du risque</h3>
+        <p>Les banques et assurances analysent les données financières pour détecter les fraudes, évaluer les risques de crédit et optimiser les investissements.</p>
+    </div>
+</section>
+
+<section class="examples" id="examples">
+    <h2>Exemples concrets d'utilisation de l'analyse de données</h2>
+    
+    <div class="example">
+        <h3>1. Marketing ciblé</h3>
+        <p>Les entreprises collectent les données des clients, comme les achats précédents, les interactions sur les réseaux sociaux et les préférences, pour créer des campagnes marketing personnalisées. L’analyse des données permet de maximiser le taux de conversion et de réduire les coûts publicitaires.</p>
+    </div>
+    
+    <div class="example">
+        <h3>2. Optimisation logistique</h3>
+        <p>Les sociétés de transport et de livraison utilisent l’analyse des données pour optimiser les itinéraires, prévoir la demande et minimiser les délais de livraison. Cela réduit les coûts opérationnels et améliore la satisfaction client.</p>
+    </div>
+    
+    <div class="example">
+        <h3>3. Prévision des ventes et gestion des stocks</h3>
+        <p>Les magasins utilisent des modèles prédictifs pour analyser les tendances passées et anticiper la demande future. Cela évite les ruptures de stock et le surstockage, permettant ainsi d’augmenter les ventes et de réduire les pertes.</p>
+    </div>
+    
+    <div class="example">
+        <h3>4. Santé publique et épidémiologie</h3>
+        <p>L’analyse des données de santé permet de suivre l’évolution des maladies, d’identifier les zones à risque et de mettre en place des mesures préventives efficaces. Par exemple, la surveillance des données COVID-19 a permis de prendre des décisions rapides sur le confinement et la vaccination.</p>
+    </div>
+    
+    <div class="example">
+        <h3>5. Finance et détection de fraude</h3>
+        <p>Les banques analysent les transactions financières en temps réel pour détecter des comportements suspects. Les algorithmes de Machine Learning permettent d’identifier les fraudes rapidement et de protéger les clients tout en réduisant les pertes financières.</p>
+    </div>
+</section>
+
+<section class="modules" id="modules">
+    <div class="module-card"><h3><a href="module1.html">Module 1</a></h3><p>Introduction à Python et à l’analyse de données</p></div>
+    <div class="module-card"><h3><a href="module2.html">Module 2</a></h3><p>Manipulation des données avec Pandas</p></div>
+    <div class="module-card"><h3><a href="module3.html">Module 3</a></h3><p>Nettoyage et préparation des données</p></div>
+    <div class="module-card"><h3><a href="module4.html">Module 4</a></h3><p>Exploration des données et statistiques descriptives</p></div>
+    <div class="module-card"><h3><a href="module5.html">Module 5</a></h3><p>Analyse exploratoire et visualisation simple</p></div>
+    <div class="module-card"><h3><a href="module6.html">Module 6</a></h3><p>Visualisation avancée avec Matplotlib et Seaborn</p></div>
+    <div class="module-card"><h3><a href="module7.html">Module 7</a></h3><p>Analyse statistique et corrélation des données</p></div>
+    <div class="module-card"><h3><a href="module8.html">Module 8</a></h3><p>Préparation des données pour la modélisation</p></div>
+    <div class="module-card"><h3><a href="module9.html">Module 9</a></h3><p>Modélisation statistique et introduction au Machine Learning</p></div>
+    <div class="module-card"><h3><a href="module10.html">Module 10</a></h3><p>Modèles avancés de Machine Learning et évaluation</p></div>
+    <div class="module-card"><h3><a href="module11.html">Module 11</a></h3><p>Projets pratiques en analyse de données</p></div>
+</section>
+
+<!-- Bouton WhatsApp flottant -->
+<a href=" https://wa.me/22996983105 " target="_blank" class="whatsapp-float" title="Rejoindre le groupe WhatsApp">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+</a>
+
+<footer id="contact">
+    <p>&copy; 2025 Formation Analyse de Données | Tous droits réservés</p>
+</footer>
+
+</body>
+</html>

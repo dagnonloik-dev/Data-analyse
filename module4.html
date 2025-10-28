@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nettoyage et Préparation des Données - Module 4</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+    body {
+        font-family: 'Roboto', sans-serif;
+        background: #f0f4f8;
+        margin: 0;
+        padding: 20px;
+        color: #333;
+    }
+    header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+    header h1 {
+        color: #1e3a8a;
+        font-size: 2rem;
+        margin-bottom: 5px;
+    }
+    header .subtitle {
+        font-size: 1.1rem;
+        color: #555;
+    }
+    .section {
+        background: #fff;
+        margin-bottom: 25px;
+        padding: 20px 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .section:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    h2 {
+        color: #1e3a8a;
+        margin-bottom: 15px;
+    }
+    h3 {
+        color: #111;
+        margin-top: 15px;
+        margin-bottom: 10px;
+    }
+    ul {
+        margin-left: 20px;
+        margin-bottom: 10px;
+    }
+    pre {
+        background: #1e293b;
+        color: #f8fafc;
+        padding: 15px;
+        border-radius: 10px;
+        overflow-x: auto;
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+    footer {
+        text-align: center;
+        margin-top: 40px;
+        font-style: italic;
+        color: #555;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Nettoyage et Préparation des Données</h1>
+    <p class="subtitle">Fiche de cours — Module 4</p>
+</header>
+
+<main>
+
+<section class="section">
+<h2>🎯 Objectif du module</h2>
+<p>À la fin de ce module, l’apprenant sera capable de :</p>
+<ul>
+<li>Identifier et traiter les valeurs manquantes, doublons, valeurs aberrantes et erreurs de format</li>
+<li>Normaliser, transformer et encoder les données</li>
+<li>Préparer un jeu de données pour la modélisation ou la visualisation</li>
+</ul>
+</section>
+
+<section class="section">
+<h2>🧠 1. Comprendre le nettoyage des données</h2>
+<h3>🔹 Qu’est-ce que le nettoyage des données ?</h3>
+<p>C’est le processus qui consiste à corriger ou supprimer les données incorrectes, incomplètes ou inutiles dans un dataset.</p>
+<h3>🔹 Pourquoi c’est important ?</h3>
+<ul>
+<li>Améliore la qualité et la fiabilité de l’analyse.</li>
+<li>Évite les biais et les erreurs statistiques.</li>
+<li>Rend le modèle de machine learning plus performant.</li>
+</ul>
+</section>
+
+<section class="section">
+<h2>⚙️ 2. Détection et traitement des valeurs manquantes</h2>
+<pre><code>import pandas as pd
+
+df = pd.read_csv("data.csv")
+df.isnull().sum()  # Affiche le nombre de valeurs manquantes par colonne
+</code></pre>
+<pre><code># Supprimer les lignes avec valeurs manquantes
+df.dropna(inplace=True)
+
+# Remplacer les valeurs manquantes
+df["Age"].fillna(df["Age"].mean(), inplace=True)   # moyenne
+df["Ville"].fillna("Inconnue", inplace=True)       # texte
+</code></pre>
+</section>
+
+<section class="section">
+<h2>🧭 3. Suppression des doublons</h2>
+<pre><code>df.drop_duplicates(inplace=True)
+# Vérifier avant de supprimer
+df.duplicated().sum()
+</code></pre>
+</section>
+
+<section class="section">
+<h2>📏 4. Correction des types de données</h2>
+<pre><code># Vérifier les types
+df.dtypes
+
+# Convertir le type d’une colonne
+df["Age"] = df["Age"].astype(int)
+df["Date"] = pd.to_datetime(df["Date"])
+</code></pre>
+</section>
+
+<section class="section">
+<h2>🔢 5. Gestion des valeurs aberrantes (outliers)</h2>
+<pre><code>import seaborn as sns
+sns.boxplot(df["revenu"])
+</code></pre>
+<p>Pour supprimer les outliers :</p>
+<pre><code>q1 = df["revenu"].quantile(0.25)
+q3 = df["revenu"].quantile(0.75)
+iqr = q3 - q1
+
+seuil_bas = q1 - 1.5 * iqr
+seuil_haut = q3 + 1.5 * iqr
+
+df = df[(df["revenu"] >= seuil_bas) & (df["revenu"] <= seuil_haut)]
+</code></pre>
+</section>
+
+<section class="section">
+<h2>🔤 6. Nettoyage des chaînes de caractères</h2>
+<pre><code># Supprimer les espaces et corriger la casse
+df["Ville"] = df["Ville"].str.strip()
+df["Ville"] = df["Ville"].str.title()
+df["Ville"].unique()
+
+# Remplacer les fautes
+df["Ville"].replace({"paris": "Paris", "lyon ": "Lyon"}, inplace=True)
+</code></pre>
+</section>
+
+<section class="section">
+<h2>📐 7. Normalisation et mise à l’échelle</h2>
+<pre><code># Min-Max Scaling
+from sklearn.preprocessing import MinMaxScaler
+scaler = MinMaxScaler()
+df["revenu_normalise"] = scaler.fit_transform(df[["revenu"]])
+
+# Standardisation (Z-score)
+from sklearn.preprocessing import StandardScaler
+scaler = StandardScaler()
+df["revenu_standard"] = scaler.fit_transform(df[["revenu"]])
+</code></pre>
+</section>
+
+<section class="section">
+<h2>🔠 8. Encodage des variables catégorielles</h2>
+<pre><code># Label Encoding
+from sklearn.preprocessing import LabelEncoder
+encoder = LabelEncoder()
+df["Sexe"] = encoder.fit_transform(df["Sexe"])
+</code></pre>
+<p>Résultat :</p>
+<pre><code>Sexe   Encodé
+Homme   1
+Femme   0
+</code></pre>
+<pre><code># One-Hot Encoding
+df = pd.get_dummies(df, columns=["Ville"], drop_first=True)
+</code></pre>
+</section>
+
+<section class="section">
+<h2>🧮 9. Nettoyage automatique avec fonction</h2>
+<pre><code>def nettoyer_df(df):
+    df.drop_duplicates(inplace=True)
+    df.fillna(df.mean(numeric_only=True), inplace=True)
+    for col in df.select_dtypes(include="object"):
+        df[col] = df[col].str.strip().str.title()
+    return df
+
+df = nettoyer_df(df)
+</code></pre>
+</section>
+
+<section class="section">
+<h2>📘 10. Sauvegarder les données nettoyées</h2>
+<pre><code>df.to_csv("data_cleaned.csv", index=False)
+</code></pre>
+</section>
+
+<section class="section">
+<h2>🧭 Résumé du module</h2>
+<pre><code>Étape                Description
+Valeurs manquantes    Remplacement ou suppression
+Doublons              Élimination des lignes répétées
+Outliers              Suppression ou encadrement
+Typage                Conversion en bons formats
+Normalisation         Mise à l’échelle des variables
+Encodage              Transformation des textes en chiffres
+Sauvegarde            Export des données prêtes
+</code></pre>
+</section>
+
+<section class="section">
+<h2>🧩 Exercices du module 4</h2>
+<ul>
+<li>Exercice 1 : Détection des erreurs
+    <ul>
+        <li>Télécharge un fichier CSV contenant des âges, salaires et villes</li>
+        <li>Trouve le nombre de valeurs manquantes et doublons</li>
+        <li>Remplace les valeurs manquantes par la moyenne et corrige les types de données</li>
+    </ul>
+</li>
+<li>Exercice 2 : Nettoyage complet
+    <ul>
+        <li>Supprime les doublons</li>
+        <li>Corrige les majuscules/minuscules dans les noms de villes</li>
+        <li>Supprime les valeurs aberrantes sur le salaire</li>
+    </ul>
+</li>
+<li>Exercice 3 : Préparation pour la modélisation
+    <ul>
+        <li>Applique un encodage One-Hot sur la colonne Ville</li>
+        <li>Normalise la colonne Salaire</li>
+        <li>Sauvegarde le jeu de données propre dans un nouveau fichier data_cleaned.csv</li>
+    </ul>
+</li>
+</ul>
+</section>
+
+<footer>
+<p>📌 Référence Module 4 — Nettoyage et Préparation des Données</p>
+</footer>
+
+</main>
+</body>
+</html>

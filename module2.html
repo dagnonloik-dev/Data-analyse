@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manipulation des données avec Pandas - Module 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+    body {
+        font-family: 'Roboto', sans-serif;
+        background: #f0f4f8;
+        margin: 0;
+        padding: 20px;
+        color: #333;
+    }
+    header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+    header h1 {
+        color: #1e3a8a;
+        font-size: 2rem;
+        margin-bottom: 5px;
+    }
+    header .subtitle {
+        font-size: 1.1rem;
+        color: #555;
+    }
+    .section {
+        background: #fff;
+        margin-bottom: 25px;
+        padding: 20px 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .section:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    h2 {
+        color: #1e3a8a;
+        margin-bottom: 15px;
+    }
+    h3 {
+        color: #111;
+        margin-top: 15px;
+        margin-bottom: 10px;
+    }
+    ul {
+        margin-left: 20px;
+        margin-bottom: 10px;
+    }
+    pre {
+        background: #1e293b;
+        color: #f8fafc;
+        padding: 15px;
+        border-radius: 10px;
+        overflow-x: auto;
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+    footer {
+        text-align: center;
+        margin-top: 40px;
+        font-style: italic;
+        color: #555;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Manipulation des données avec Pandas</h1>
+    <p class="subtitle">Fiche de cours — Module 2</p>
+</header>
+
+<main>
+
+<section class="section">
+<h2>🎯 Objectif du module</h2>
+<p>À la fin de ce module, l’apprenant sera capable de :</p>
+<ul>
+<li>Charger des fichiers de données (CSV, Excel, JSON, etc.)</li>
+<li>Explorer, nettoyer et transformer un jeu de données</li>
+<li>Sélectionner, filtrer et trier des données</li>
+<li>Créer de nouvelles colonnes et gérer les valeurs manquantes</li>
+</ul>
+</section>
+
+<section class="section">
+<h2>🧠 1. Introduction à Pandas</h2>
+<h3>🔹 Qu’est-ce que Pandas ?</h3>
+<p>Pandas est une bibliothèque Python conçue pour analyser, manipuler et nettoyer des données sous forme de tableaux (comme dans Excel).</p>
+<p>Elle repose sur deux objets principaux :</p>
+<ul>
+<li><strong>Series</strong> : tableau à une seule dimension (comme une colonne d’Excel)</li>
+<li><strong>DataFrame</strong> : tableau à deux dimensions (comme une feuille de calcul Excel)</li>
+</ul>
+
+<h3>🧩 Installation</h3>
+<pre><code>pip install pandas</code></pre>
+
+<h3>🔍 Importation</h3>
+<pre><code>import pandas as pd</code></pre>
+</section>
+
+<section class="section">
+<h2>📊 2. Les structures de données de Pandas</h2>
+<h3>✅ Les Series</h3>
+<pre><code>import pandas as pd
+
+notes = pd.Series([15, 18, 13, 19, 16], name="Notes")
+print(notes)
+</code></pre>
+<p>Résultat :</p>
+<pre><code>0    15
+1    18
+2    13
+3    19
+4    16
+Name: Notes, dtype: int64</code></pre>
+<p>🧩 Les nombres à gauche sont des index, comme les numéros de ligne dans Excel.</p>
+
+<h3>✅ Les DataFrames</h3>
+<pre><code>data = {
+    "Nom": ["Alice", "Bob", "Chloé", "David"],
+    "Âge": [23, 25, 22, 24],
+    "Ville": ["Paris", "Lyon", "Nice", "Toulouse"]
+}
+
+df = pd.DataFrame(data)
+print(df)
+</code></pre>
+<p>Résultat :</p>
+<pre><code>Nom     Âge    Ville
+Alice   23     Paris
+Bob     25     Lyon
+Chloé   22     Nice
+David   24     Toulouse</code></pre>
+</section>
+
+<section class="section">
+<h2>📂 3. Charger et explorer un fichier de données</h2>
+<pre><code># Lecture d’un fichier CSV
+df = pd.read_csv("data.csv")
+
+# Lecture d’un fichier Excel
+df = pd.read_excel("fichier.xlsx")
+
+# Aperçu du jeu de données
+df.head()      # 5 premières lignes
+df.tail()      # 5 dernières lignes
+df.info()      # Informations sur les colonnes
+df.describe()  # Statistiques descriptives
+</code></pre>
+</section>
+
+<section class="section">
+<h2>🔧 4. Sélection et filtrage des données</h2>
+<pre><code># Sélection d’une colonne
+df["Nom"]
+
+# Sélection de plusieurs colonnes
+df[["Nom", "Ville"]]
+
+# Filtrer selon une condition
+df[df["Âge"] > 23]
+
+# Trier les données
+df.sort_values(by="Âge", ascending=False)
+</code></pre>
+</section>
+
+<section class="section">
+<h2>🧹 5. Nettoyage des données</h2>
+<pre><code># Supprimer les valeurs manquantes
+df.dropna(inplace=True)
+
+# Remplacer les valeurs manquantes
+df["Âge"].fillna(df["Âge"].mean(), inplace=True)
+
+# Supprimer les doublons
+df.drop_duplicates(inplace=True)
+
+# Renommer les colonnes
+df.rename(columns={"Nom": "Prénom"}, inplace=True)
+</code></pre>
+</section>
+
+<section class="section">
+<h2>🧮 6. Création et transformation de colonnes</h2>
+<pre><code># Ajouter une nouvelle colonne
+df["Âge + 1"] = df["Âge"] + 1
+
+# Appliquer une fonction à une colonne
+df["Ville"] = df["Ville"].apply(lambda v: v.upper())
+
+# Supprimer une colonne
+df.drop("Âge + 1", axis=1, inplace=True)
+</code></pre>
+</section>
+
+<section class="section">
+<h2>📘 7. Fusion et regroupement</h2>
+<pre><code># Concaténation de deux DataFrames
+pd.concat([df1, df2])
+
+# Fusion selon une colonne commune
+pd.merge(df1, df2, on="id")
+
+# Regrouper les données (GroupBy)
+df.groupby("Ville")["Âge"].mean()
+</code></pre>
+</section>
+
+<section class="section">
+<h2>🧭 Résumé du module</h2>
+<pre><code>Notion            Description
+Series            Tableau à 1 dimension
+DataFrame         Tableau à 2 dimensions
+Nettoyage         Gestion des valeurs manquantes et doublons
+Sélection         Filtrage et tri
+Transformation    Création et modification de colonnes
+GroupBy           Résumés statistiques par groupe
+</code></pre>
+</section>
+
+<section class="section">
+<h2>🧩 Exercices du module 2</h2>
+<ul>
+<li>Exercice 1 : Découverte d’un DataFrame
+    <ul>
+        <li>Crée un DataFrame df avec les colonnes : Nom, Âge, Ville</li>
+        <li>Affiche les 3 premières lignes</li>
+        <li>Trie le DataFrame par âge décroissant</li>
+    </ul>
+</li>
+<li>Exercice 2 : Nettoyage des données
+    <ul>
+        <li>Ajoute une ligne avec une valeur manquante dans Âge</li>
+        <li>Remplace la valeur manquante par la moyenne des âges</li>
+        <li>Supprime les doublons si présents</li>
+    </ul>
+</li>
+<li>Exercice 3 : Analyse rapide
+    <ul>
+        <li>Regroupe ton DataFrame par Ville</li>
+        <li>Calcule la moyenne des âges par ville</li>
+        <li>Sauvegarde le résultat dans un fichier CSV</li>
+    </ul>
+</li>
+</ul>
+</section>
+
+<footer>
+<p>📌 Référence Module 2 — Manipulation des données avec Pandas</p>
+</footer>
+
+</body>
+</html>

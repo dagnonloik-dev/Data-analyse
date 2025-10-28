@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Préparation des données pour la modélisation - Module 8</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+    body {
+        font-family: 'Roboto', sans-serif;
+        background: #f0f4f8;
+        margin: 0;
+        padding: 20px;
+        color: #333;
+    }
+    header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+    header h1 {
+        color: #1e3a8a;
+        font-size: 2rem;
+        margin-bottom: 5px;
+    }
+    header .subtitle {
+        font-size: 1.1rem;
+        color: #555;
+    }
+    .section {
+        background: #fff;
+        margin-bottom: 25px;
+        padding: 20px 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .section:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    h2 {
+        color: #1e3a8a;
+        margin-bottom: 15px;
+    }
+    h3 {
+        color: #111;
+        margin-top: 15px;
+        margin-bottom: 10px;
+    }
+    ul {
+        margin-left: 20px;
+        margin-bottom: 10px;
+    }
+    pre {
+        background: #1e293b;
+        color: #f8fafc;
+        padding: 15px;
+        border-radius: 10px;
+        overflow-x: auto;
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+    footer {
+        text-align: center;
+        margin-top: 40px;
+        font-style: italic;
+        color: #555;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Préparation des données pour la modélisation</h1>
+    <p class="subtitle">Fiche de cours — Module 8</p>
+</header>
+
+<main>
+
+<section class="section">
+<h2>🎯 Objectifs du module</h2>
+<ul>
+<li>Sélectionner, créer et transformer des variables pertinentes</li>
+<li>Normaliser et standardiser les données numériques</li>
+<li>Encoder les variables catégorielles</li>
+<li>Gérer valeurs manquantes et aberrantes pour améliorer les modèles</li>
+</ul>
+</section>
+
+<section class="section">
+<h2>🧠 1. Introduction au Feature Engineering</h2>
+<p>Créer ou transformer des variables (features) pour améliorer la performance des modèles et extraire des relations cachées.</p>
+</section>
+
+<section class="section">
+<h2>🧩 2. Gestion des valeurs manquantes et aberrantes</h2>
+<pre><code># Valeurs manquantes
+df.dropna()
+df["Age"].fillna(df["Age"].mean(), inplace=True)
+
+# Valeurs aberrantes (outliers)
+import seaborn as sns
+sns.boxplot(df["Salaire"])
+
+# Limiter les outliers
+q1 = df["Salaire"].quantile(0.25)
+q3 = df["Salaire"].quantile(0.75)
+iqr = q3 - q1
+seuil_bas = q1 - 1.5*iqr
+seuil_haut = q3 + 1.5*iqr
+df = df[(df["Salaire"] >= seuil_bas) & (df["Salaire"] <= seuil_haut)]
+</code></pre>
+</section>
+
+<section class="section">
+<h2>🔢 3. Normalisation et Standardisation</h2>
+<pre><code>from sklearn.preprocessing import StandardScaler, MinMaxScaler
+
+# Standardisation
+scaler = StandardScaler()
+df["Salaire_std"] = scaler.fit_transform(df[["Salaire"]])
+
+# Normalisation Min-Max
+scaler = MinMaxScaler()
+df["Salaire_norm"] = scaler.fit_transform(df[["Salaire"]])
+</code></pre>
+</section>
+
+<section class="section">
+<h2>🔠 4. Encodage des variables catégorielles</h2>
+<pre><code>from sklearn.preprocessing import LabelEncoder
+
+# Label Encoding
+encoder = LabelEncoder()
+df["Sexe_enc"] = encoder.fit_transform(df["Sexe"])
+# Homme → 1, Femme → 0
+
+# One-Hot Encoding
+df = pd.get_dummies(df, columns=["Ville"], drop_first=True)
+</code></pre>
+</section>
+
+<section class="section">
+<h2>🧩 5. Création de nouvelles features</h2>
+<pre><code># Transformation de colonnes existantes
+df["Age2"] = df["Age"]**2
+df["Salaire_log"] = np.log(df["Salaire"])
+
+# Combinaison de colonnes
+df["Revenu_total"] = df["Salaire"] + df["Bonus"]
+
+# Binning
+df["Age_cat"] = pd.cut(df["Age"], bins=[0,25,35,50,100], labels=["Jeune","Adulte","Mature","Senior"])
+</code></pre>
+</section>
+
+<section class="section">
+<h2>🔄 6. Sélection de features</h2>
+<p>Méthodes simples : corrélation avec la cible, supprimer colonnes à faible variance.</p>
+<pre><code>df.corr()["Salaire"]</code></pre>
+<p>Méthodes avancées : sélection par modèles ML ou tests statistiques.</p>
+</section>
+
+<section class="section">
+<h2>🧮 7. Préparation finale pour le modèle</h2>
+<pre><code>from sklearn.model_selection import train_test_split
+
+X = df.drop("Salaire", axis=1)
+y = df["Salaire"]
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+</code></pre>
+<p>Vérifier que toutes les colonnes sont numériques pour le modèle.</p>
+</section>
+
+<section class="section">
+<h2>🧭 Résumé du module</h2>
+<pre><code>Étape                       Objectif
+Valeurs manquantes           Remplir ou supprimer
+Outliers                     Identifier et traiter
+Normalisation/Standardisation Équilibrer l'échelle
+Encodage                      Transformer variables catégorielles
+Création de features           Générer colonnes utiles
+Sélection de features          Choisir colonnes pertinentes
+Split train/test               Préparer données pour modélisation</code></pre>
+</section>
+
+<section class="section">
+<h2>🧩 Exercices du module 8</h2>
+<ul>
+<li>Exercice 1 : Prétraitement
+    <ul>
+        <li>Charge un dataset avec colonnes numériques et catégorielles</li>
+        <li>Remplace valeurs manquantes et supprime doublons</li>
+        <li>Normalise une colonne et encode une colonne catégorielle</li>
+    </ul>
+</li>
+<li>Exercice 2 : Création de features
+    <ul>
+        <li>Ajoute colonne Salaire_log (log transformation)</li>
+        <li>Crée Age_cat en 4 groupes</li>
+        <li>Crée Revenu_total = Salaire + Bonus</li>
+    </ul>
+</li>
+<li>Exercice 3 : Préparation finale
+    <ul>
+        <li>Sépare X et y (features et target)</li>
+        <li>Effectue split train/test (80/20)</li>
+        <li>Vérifie que toutes les colonnes de X_train sont numériques</li>
+    </ul>
+</li>
+</ul>
+</section>
+
+<footer>
+<p>📌 Référence Module 8 — Préparation des données pour la modélisation</p>
+</footer>
+
+</main>
+</body>
+</html>

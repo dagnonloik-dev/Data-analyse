@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modèles avancés de ML - Module 10</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+    body {
+        font-family: 'Roboto', sans-serif;
+        background: #f0f4f8;
+        margin: 0;
+        padding: 20px;
+        color: #333;
+    }
+    header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+    header h1 {
+        color: #1e3a8a;
+        font-size: 2rem;
+        margin-bottom: 5px;
+    }
+    header .subtitle {
+        font-size: 1.1rem;
+        color: #555;
+    }
+    .section {
+        background: #fff;
+        margin-bottom: 25px;
+        padding: 20px 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .section:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    h2 {
+        color: #1e3a8a;
+        margin-bottom: 15px;
+    }
+    h3 {
+        color: #111;
+        margin-top: 15px;
+        margin-bottom: 10px;
+    }
+    ul {
+        margin-left: 20px;
+        margin-bottom: 10px;
+    }
+    pre {
+        background: #1e293b;
+        color: #f8fafc;
+        padding: 15px;
+        border-radius: 10px;
+        overflow-x: auto;
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+    footer {
+        text-align: center;
+        margin-top: 40px;
+        font-style: italic;
+        color: #555;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Modèles avancés de Machine Learning et évaluation</h1>
+    <p class="subtitle">Fiche de cours — Module 10</p>
+</header>
+
+<main>
+
+<section class="section">
+<h2>🎯 Objectifs du module</h2>
+<ul>
+<li>Comprendre les différences entre régression et classification avancées</li>
+<li>Utiliser plusieurs modèles ML : régression multiple, Random Forest, SVM</li>
+<li>Évaluer un modèle avec des métriques adaptées</li>
+<li>Comprendre la validation croisée et sélection de modèle</li>
+<li>Appliquer des modèles pour des prédictions robustes</li>
+</ul>
+</section>
+
+<section class="section">
+<h2>🧠 1. Révision rapide</h2>
+<ul>
+<li>Régression linéaire simple : 1 variable → 1 cible continue</li>
+<li>Régression multiple : plusieurs variables → 1 cible continue</li>
+<li>Classification : variable binaire ou catégorielle (ex : spam/non-spam)</li>
+</ul>
+</section>
+
+<section class="section">
+<h2>📊 2. Régression multiple</h2>
+<pre><code>from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import train_test_split
+
+X = df[["Age", "Experience", "Diplome"]]
+y = df["Salaire"]
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+model = LinearRegression()
+model.fit(X_train, y_train)
+y_pred = model.predict(X_test)</code></pre>
+<p>Évaluer : R², MAE, MSE, RMSE</p>
+</section>
+
+<section class="section">
+<h2>🌲 3. Random Forest (Régression et Classification)</h2>
+<h3>Définition</h3>
+<ul>
+<li>Modèle d’ensemble basé sur des arbres décisionnels</li>
+<li>Réduit le surapprentissage (overfitting)</li>
+<li>Très performant sur des datasets complexes</li>
+</ul>
+
+<h3>Exemple Régression :</h3>
+<pre><code>from sklearn.ensemble import RandomForestRegressor
+
+rf = RandomForestRegressor(n_estimators=100, random_state=42)
+rf.fit(X_train, y_train)
+y_pred = rf.predict(X_test)</code></pre>
+
+<h3>Exemple Classification :</h3>
+<pre><code>from sklearn.ensemble import RandomForestClassifier
+
+X = df[["Age", "Experience"]]
+y = df["Achète"]  # Oui/Non
+
+rf_clf = RandomForestClassifier(n_estimators=100, random_state=42)
+rf_clf.fit(X_train, y_train)
+y_pred = rf_clf.predict(X_test)</code></pre>
+</section>
+
+<section class="section">
+<h2>⚡ 4. Support Vector Machine (SVM)</h2>
+<ul>
+<li>Puissant pour classification et régression</li>
+<li>Sépare les classes avec une marge maximale</li>
+</ul>
+<pre><code>from sklearn.svm import SVC
+
+model = SVC(kernel="linear")
+model.fit(X_train, y_train)
+y_pred = model.predict(X_test)</code></pre>
+<p>Le kernel peut être linear, poly, rbf selon le type de séparation.</p>
+</section>
+
+<section class="section">
+<h2>🧮 5. Évaluation avancée des modèles</h2>
+<h3>Classification :</h3>
+<pre><code>from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
+
+accuracy = accuracy_score(y_test, y_pred)
+precision = precision_score(y_test, y_pred)
+recall = recall_score(y_test, y_pred)
+f1 = f1_score(y_test, y_pred)</code></pre>
+
+<h3>Régression :</h3>
+<p>R², MAE, MSE, RMSE comme dans le module précédent</p>
+</section>
+
+<section class="section">
+<h2>🔄 6. Validation croisée (Cross-Validation)</h2>
+<pre><code>from sklearn.model_selection import cross_val_score
+
+scores = cross_val_score(model, X, y, cv=5, scoring="r2")  # Régression
+print("R² moyen :", scores.mean())</code></pre>
+<p>Important pour éviter l’overfitting et tester la robustesse.</p>
+</section>
+
+<section class="section">
+<h2>🌟 7. Sélection de modèle et feature importance</h2>
+<pre><code>importances = rf.feature_importances_
+for i, col in enumerate(X.columns):
+    print(col, ":", importances[i])</code></pre>
+<p>Comparer plusieurs modèles pour choisir le meilleur et identifier les features les plus influentes.</p>
+</section>
+
+<section class="section">
+<h2>🧭 8. Résumé du module</h2>
+<pre><code>Modèle               Type            Points clés
+Régression multiple   Continu         Plusieurs features pour prédire une cible
+Random Forest         Continu/Catég   Ensemble d’arbres, robuste et précis
+SVM                   Classification  Sépare les classes avec marge maximale
+Cross-validation      Évaluation      Test de robustesse du modèle
+Feature importance    Analyse         Identifier variables les plus influentes</code></pre>
+</section>
+
+<section class="section">
+<h2>🧩 Exercices du module 10</h2>
+<ul>
+<li>Exercice 1 : Régression multiple
+    <ul>
+        <li>Créer DataFrame avec plusieurs colonnes numériques et une cible continue</li>
+        <li>Appliquer régression multiple et prédire sur test set</li>
+        <li>Calculer R², MAE et RMSE</li>
+    </ul>
+</li>
+<li>Exercice 2 : Random Forest
+    <ul>
+        <li>Entraîner Random Forest Regressor sur le même dataset</li>
+        <li>Comparer les performances avec la régression multiple</li>
+        <li>Afficher l’importance des features</li>
+    </ul>
+</li>
+<li>Exercice 3 : Classification
+    <ul>
+        <li>Créer dataset avec colonne cible binaire</li>
+        <li>Entraîner Random Forest ou SVM</li>
+        <li>Calculer Accuracy, Precision, Recall et F1-score</li>
+    </ul>
+</li>
+</ul>
+</section>
+
+<footer>
+<p>📌 Référence Module 10 — Modèles avancés de Machine Learning et évaluation</p>
+</footer>
+
+</main>
+</body>
+</html>

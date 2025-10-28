@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analyse Exploratoire et Statistique - Module 5</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+    body {
+        font-family: 'Roboto', sans-serif;
+        background: #f0f4f8;
+        margin: 0;
+        padding: 20px;
+        color: #333;
+    }
+    header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+    header h1 {
+        color: #1e3a8a;
+        font-size: 2rem;
+        margin-bottom: 5px;
+    }
+    header .subtitle {
+        font-size: 1.1rem;
+        color: #555;
+    }
+    .section {
+        background: #fff;
+        margin-bottom: 25px;
+        padding: 20px 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .section:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    h2 {
+        color: #1e3a8a;
+        margin-bottom: 15px;
+    }
+    h3 {
+        color: #111;
+        margin-top: 15px;
+        margin-bottom: 10px;
+    }
+    ul {
+        margin-left: 20px;
+        margin-bottom: 10px;
+    }
+    pre {
+        background: #1e293b;
+        color: #f8fafc;
+        padding: 15px;
+        border-radius: 10px;
+        overflow-x: auto;
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+    footer {
+        text-align: center;
+        margin-top: 40px;
+        font-style: italic;
+        color: #555;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Analyse Exploratoire et Statistique des Données (EDA)</h1>
+    <p class="subtitle">Fiche de cours — Module 5</p>
+</header>
+
+<main>
+
+<section class="section">
+<h2>🎯 Objectif du module</h2>
+<p>À la fin de ce module, l’apprenant sera capable de :</p>
+<ul>
+<li>Comprendre les notions statistiques fondamentales (moyenne, médiane, écart-type, etc.)</li>
+<li>Explorer un jeu de données à l’aide de Pandas et Seaborn</li>
+<li>Détecter les relations entre variables (corrélations, distributions)</li>
+<li>Identifier les tendances, anomalies et patterns cachés dans les données</li>
+</ul>
+</section>
+
+<section class="section">
+<h2>🧠 1. Qu’est-ce que l’Analyse Exploratoire des Données (EDA)</h2>
+<ul>
+<li>Définition : Comprendre la structure, identifier incohérences, résumer caractéristiques, trouver relations entre variables.</li>
+<li>Outils principaux : Pandas, Matplotlib/Seaborn, NumPy</li>
+</ul>
+</section>
+
+<section class="section">
+<h2>📊 2. Statistiques descriptives de base</h2>
+<pre><code># Moyenne
+df["revenu"].mean()
+
+# Médiane
+df["revenu"].median()
+
+# Mode
+df["revenu"].mode()
+
+# Écart-type
+df["revenu"].std()
+
+# Variance
+df["revenu"].var()
+
+# Min, Max, Amplitude
+df["revenu"].min(), df["revenu"].max(), df["revenu"].max() - df["revenu"].min()
+</code></pre>
+</section>
+
+<section class="section">
+<h2>🧩 3. Résumé statistique global</h2>
+<pre><code>df.describe()
+
+# Résultat exemple :
+count   mean   std   min   25%   50%   75%   max
+revenu 1000   2500  400   1800  2200  2500  2700  3200
+</code></pre>
+<p>💡 df.describe() donne une vue d’ensemble : première commande à exécuter lors de toute analyse.</p>
+</section>
+
+<section class="section">
+<h2>🔍 4. Analyse de la distribution des données</h2>
+<pre><code>import seaborn as sns
+
+# Histogramme
+sns.histplot(df["revenu"], bins=20, kde=True)
+
+# Boxplot
+sns.boxplot(df["revenu"])
+
+# Densité de probabilité
+sns.kdeplot(df["revenu"], fill=True)
+</code></pre>
+</section>
+
+<section class="section">
+<h2>📈 5. Analyse des relations entre variables</h2>
+<pre><code># Scatter plot
+sns.scatterplot(x="revenu", y="dépenses", data=df)
+
+# Corrélation
+df.corr(numeric_only=True)
+
+# Heatmap
+sns.heatmap(df.corr(numeric_only=True), annot=True, cmap="coolwarm")
+</code></pre>
+</section>
+
+<section class="section">
+<h2>📊 6. Analyse des variables catégorielles</h2>
+<pre><code># Compter occurrences
+df["ville"].value_counts()
+
+# Diagramme en barres
+sns.countplot(x="ville", data=df)
+
+# Boxplot par catégorie
+sns.boxplot(x="ville", y="revenu", data=df)
+</code></pre>
+</section>
+
+<section class="section">
+<h2>🧮 7. Mesures de dispersion et de forme</h2>
+<pre><code># Coefficient de variation
+cv = df["revenu"].std() / df["revenu"].mean()
+
+# Skewness (asymétrie)
+df["revenu"].skew()
+
+# Kurtosis (aplatissement)
+df["revenu"].kurt()
+</code></pre>
+<p>0 → distribution normale, &lt;0 → asymétrique à gauche, 0 → pointue, &lt;0 → aplatie</p>
+</section>
+
+<section class="section">
+<h2>🧭 8. Analyse bivariée et multivariée</h2>
+<pre><code># Pairplot
+sns.pairplot(df[["revenu", "dépenses", "âge"]])
+
+# GroupBy
+df.groupby("ville")["revenu"].mean()
+
+# Pivot table
+pd.pivot_table(df, values="revenu", index="ville", columns="sexe", aggfunc="mean")
+</code></pre>
+</section>
+
+<section class="section">
+<h2>🧭 9. Interprétation des résultats</h2>
+<ul>
+<li>Identifier tendances générales</li>
+<li>Repérer relations fortes</li>
+<li>Comprendre écarts et anomalies</li>
+<li>Formuler hypothèses pour modélisation future</li>
+</ul>
+</section>
+
+<section class="section">
+<h2>📘 Résumé du module</h2>
+<pre><code>Notion                    Description
+Moyenne, médiane, mode    Mesures de tendance centrale
+Écart-type, variance       Mesures de dispersion
+Skewness, kurtosis         Forme de la distribution
+Corrélation                Force de la relation entre variables
+Heatmap                    Visualisation des corrélations
+Pairplot                    Relations entre plusieurs variables
+GroupBy                     Analyse par catégories
+</code></pre>
+</section>
+
+<section class="section">
+<h2>🧩 Exercices du module 5</h2>
+<ul>
+<li>Exercice 1 : Statistiques descriptives
+    <ul>
+        <li>Charge un fichier CSV avec colonnes revenu, âge, ville</li>
+        <li>Calcule moyenne, médiane, écart-type, variance du revenu</li>
+        <li>Affiche le résumé avec describe()</li>
+    </ul>
+</li>
+<li>Exercice 2 : Analyse de la distribution
+    <ul>
+        <li>Trace histogramme et boxplot pour la variable revenu</li>
+        <li>Interprète : données symétriques ou non ?</li>
+        <li>Calcule skewness et kurtosis pour confirmer</li>
+    </ul>
+</li>
+<li>Exercice 3 : Corrélations et exploration
+    <ul>
+        <li>Trace heatmap des corrélations entre revenu, dépenses et âge</li>
+        <li>Crée scatterplot entre revenu et dépenses</li>
+        <li>Fais moyenne des revenus par ville avec groupby()</li>
+    </ul>
+</li>
+</ul>
+</section>
+
+<footer>
+<p>📌 Référence Module 5 — Analyse Exploratoire et Statistique des Données</p>
+</footer>
+
+</main>
+</body>
+</html>

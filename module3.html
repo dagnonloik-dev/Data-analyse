@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visualisation des données avec Matplotlib et Seaborn - Module 3</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+    body {
+        font-family: 'Roboto', sans-serif;
+        background: #f0f4f8;
+        margin: 0;
+        padding: 20px;
+        color: #333;
+    }
+    header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+    header h1 {
+        color: #1e3a8a;
+        font-size: 2rem;
+        margin-bottom: 5px;
+    }
+    header .subtitle {
+        font-size: 1.1rem;
+        color: #555;
+    }
+    .section {
+        background: #fff;
+        margin-bottom: 25px;
+        padding: 20px 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .section:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    h2 {
+        color: #1e3a8a;
+        margin-bottom: 15px;
+    }
+    h3 {
+        color: #111;
+        margin-top: 15px;
+        margin-bottom: 10px;
+    }
+    ul {
+        margin-left: 20px;
+        margin-bottom: 10px;
+    }
+    pre {
+        background: #1e293b;
+        color: #f8fafc;
+        padding: 15px;
+        border-radius: 10px;
+        overflow-x: auto;
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+    footer {
+        text-align: center;
+        margin-top: 40px;
+        font-style: italic;
+        color: #555;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Visualisation des données avec Matplotlib et Seaborn</h1>
+    <p class="subtitle">Fiche de cours — Module 3</p>
+</header>
+
+<main>
+
+<section class="section">
+<h2>🎯 Objectif du module</h2>
+<p>À la fin de ce module, l’apprenant sera capable de :</p>
+<ul>
+<li>Créer différents types de graphiques (histogrammes, barres, camemberts, boxplots, etc.)</li>
+<li>Personnaliser les graphiques (titres, couleurs, légendes)</li>
+<li>Utiliser Matplotlib et Seaborn pour explorer visuellement les données</li>
+<li>Identifier les tendances, anomalies et corrélations à partir des visualisations</li>
+</ul>
+</section>
+
+<section class="section">
+<h2>🧠 1. Introduction à la visualisation des données</h2>
+<h3>🔹 Pourquoi visualiser les données ?</h3>
+<ul>
+<li>Facilite la compréhension rapide des tendances et des anomalies.</li>
+<li>Aide à communiquer efficacement les résultats d’une analyse.</li>
+<li>Transforme les chiffres bruts en informations visuelles parlantes.</li>
+</ul>
+<p>Exemple : au lieu de lire un tableau de 500 lignes, un simple graphique montre immédiatement la tendance.</p>
+</section>
+
+<section class="section">
+<h2>⚙️ 2. Installation et importation des bibliothèques</h2>
+<pre><code>pip install matplotlib seaborn
+
+import matplotlib.pyplot as plt
+import seaborn as sns
+import pandas as pd
+</code></pre>
+</section>
+
+<section class="section">
+<h2>🧩 3. Découverte de Matplotlib</h2>
+<h3>🔹 Création d’un graphique simple</h3>
+<pre><code>x = [1, 2, 3, 4, 5]
+y = [10, 20, 25, 30, 15]
+
+plt.plot(x, y)
+plt.title("Évolution des ventes")
+plt.xlabel("Mois")
+plt.ylabel("Ventes (en unités)")
+plt.show()
+</code></pre>
+<p>🧠 Explication :</p>
+<ul>
+<li><code>plt.plot()</code> trace une courbe reliant les points.</li>
+<li><code>plt.xlabel()</code> et <code>plt.ylabel()</code> ajoutent des étiquettes.</li>
+<li><code>plt.title()</code> donne un titre au graphique.</li>
+</ul>
+</section>
+
+<section class="section">
+<h2>📊 4. Types de graphiques avec Matplotlib</h2>
+<h3>✅ Histogramme</h3>
+<pre><code>data = [12, 15, 14, 17, 15, 20, 22, 19, 18, 15]
+plt.hist(data, bins=5, color='skyblue', edgecolor='black')
+plt.title("Distribution des valeurs")
+plt.show()
+</code></pre>
+
+<h3>✅ Diagramme à barres</h3>
+<pre><code>categories = ['A', 'B', 'C', 'D']
+values = [23, 17, 35, 29]
+
+plt.bar(categories, values, color='orange')
+plt.title("Comparaison par catégorie")
+plt.show()
+</code></pre>
+
+<h3>✅ Camembert</h3>
+<pre><code>parts = [40, 25, 20, 15]
+labels = ['Python', 'R', 'SQL', 'Excel']
+
+plt.pie(parts, labels=labels, autopct='%1.1f%%', startangle=90)
+plt.title("Outils utilisés en Data Science")
+plt.show()
+</code></pre>
+
+<h3>✅ Boxplot</h3>
+<pre><code>import numpy as np
+
+data = np.random.normal(100, 20, 200)
+plt.boxplot(data)
+plt.title("Distribution des salaires")
+plt.show()
+</code></pre>
+</section>
+
+<section class="section">
+<h2>🎨 5. Introduction à Seaborn</h2>
+<p>Seaborn est une surcouche de Matplotlib, plus moderne et élégante.</p>
+
+<h3>🔹 Charger un dataset d’exemple</h3>
+<pre><code>df = sns.load_dataset("tips")
+df.head()
+</code></pre>
+
+<h3>🔹 Graphique en barres</h3>
+<pre><code>sns.barplot(x="day", y="total_bill", data=df)
+plt.title("Montant moyen par jour")
+plt.show()
+</code></pre>
+
+<h3>🔹 Nuage de points (scatterplot)</h3>
+<pre><code>sns.scatterplot(x="total_bill", y="tip", hue="sex", data=df)
+plt.title("Relation entre total et pourboire")
+plt.show()
+</code></pre>
+
+<h3>🔹 Histogramme avec Seaborn</h3>
+<pre><code>sns.histplot(df["total_bill"], bins=10, kde=True)
+plt.title("Distribution du total des additions")
+plt.show()
+</code></pre>
+
+<h3>🔹 Boxplot par catégorie</h3>
+<pre><code>sns.boxplot(x="day", y="total_bill", data=df)
+plt.title("Distribution du total par jour")
+plt.show()
+</code></pre>
+</section>
+
+<section class="section">
+<h2>⚡ 6. Personnalisation des graphiques</h2>
+<pre><code># Modifier la taille et la couleur
+plt.figure(figsize=(8,6))
+sns.histplot(df["tip"], color="green", kde=True)
+plt.title("Distribution des pourboires")
+plt.show()
+
+# Ajouter des légendes et annotations
+plt.figure(figsize=(8,5))
+plt.plot([1,2,3,4],[10,20,25,30], label="Croissance")
+plt.legend()
+plt.text(3,25,"Pic de croissance", fontsize=12, color='red')
+plt.show()
+</code></pre>
+</section>
+
+<section class="section">
+<h2>🧭 7. Sauvegarder un graphique</h2>
+<pre><code>plt.savefig("graphique.png", dpi=300, bbox_inches='tight')
+</code></pre>
+<p>Cela sauvegarde ton graphique dans un fichier image haute qualité.</p>
+</section>
+
+<section class="section">
+<h2>📘 Résumé du module</h2>
+<pre><code>Notion            Description
+Matplotlib        Bibliothèque de base pour la visualisation
+Seaborn           Surcouche plus esthétique et statistique
+Histogramme       Montre la distribution d’une variable
+Scatterplot       Montre la relation entre deux variables
+Boxplot           Montre la dispersion et les valeurs extrêmes
+Pie Chart         Montre les proportions
+Bar Chart         Compare plusieurs catégories
+</code></pre>
+</section>
+
+<section class="section">
+<h2>🧩 Exercices du module 3</h2>
+<ul>
+<li>Exercice 1 : Visualisation simple
+    <ul>
+        <li>Crée deux listes x et y (ex : ventes mensuelles)</li>
+        <li>Trace la courbe de leur évolution avec Matplotlib</li>
+        <li>Ajoute un titre, des labels et une couleur personnalisée</li>
+    </ul>
+</li>
+<li>Exercice 2 : Découverte de Seaborn
+    <ul>
+        <li>Charge le dataset tips</li>
+        <li>Crée un diagramme à barres montrant le montant moyen par jour</li>
+        <li>Crée un nuage de points montrant la relation entre total_bill et tip</li>
+    </ul>
+</li>
+<li>Exercice 3 : Mini-projet graphique
+    <ul>
+        <li>Télécharge un petit fichier CSV (ex : ventes.csv avec colonnes Produit, Ventes, Mois)</li>
+        <li>Utilise Pandas pour le charger</li>
+        <li>Trace un graphique à barres des ventes par produit et un camembert de la répartition totale des ventes</li>
+    </ul>
+</li>
+</ul>
+</section>
+
+<footer>
+<p>📌 Référence Module 3 — Visualisation des données avec Matplotlib et Seaborn</p>
+</footer>
+
+</body>
+</html>
